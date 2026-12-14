@@ -930,7 +930,7 @@ describe('Cascader.Basic', () => {
           open
         />,
       );
-      expect(mockScrollTo).toBeCalledWith(undefined, { top: 10 });
+      expect(mockScrollTo).toHaveBeenCalledWith(undefined, { top: 10 });
       unmount();
       spyElement.mockRestore();
     });
@@ -961,7 +961,7 @@ describe('Cascader.Basic', () => {
           open
         />,
       );
-      expect(mockScrollTo).toBeCalledWith(undefined, { top: 100 });
+      expect(mockScrollTo).toHaveBeenCalledWith(undefined, { top: 100 });
       unmount();
       spyElement.mockRestore();
     });
