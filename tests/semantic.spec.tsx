@@ -17,14 +17,14 @@ describe('Cascader.Search', () => {
       },
     };
     const testStyles = {
-      prefix: { color: 'green' },
-      suffix: { color: 'blue' },
-      input: { color: 'purple' },
+      prefix: { color: 'rgb(0, 128, 0)' },
+      suffix: { color: 'rgb(0, 0, 255)' },
+      input: { color: 'rgb(128, 0, 128)' },
       placeholder: { fontSize: '12px' },
-      content: { backgroundColor: 'lightgray' },
+      content: { backgroundColor: 'rgb(211, 211, 211)' },
       popup: {
         list: { background: 'red' },
-        listItem: { color: 'yellow' },
+        listItem: { color: 'rgb(255, 255, 0)' },
       },
     };
     const { container } = render(
@@ -86,17 +86,17 @@ describe('Cascader.Search', () => {
       },
     };
     const testStyles = {
-      prefix: { color: 'green' },
-      suffix: { color: 'blue' },
-      input: { color: 'purple' },
+      prefix: { color: 'rgb(0, 128, 0)' },
+      suffix: { color: 'rgb(0, 0, 255)' },
+      input: { color: 'rgb(128, 0, 128)' },
       placeholder: { fontSize: '12px' },
-      content: { backgroundColor: 'lightgray' },
+      content: { backgroundColor: 'rgb(211, 211, 211)' },
       item: { border: '1px solid red' },
       itemContent: { fontWeight: 'bold' },
-      itemRemove: { color: 'red' },
+      itemRemove: { color: 'rgb(255, 0, 0)' },
       popup: {
         list: { background: 'red' },
-        listItem: { color: 'yellow' },
+        listItem: { color: 'rgb(255, 255, 0)' },
       },
     };
     const { container } = render(
