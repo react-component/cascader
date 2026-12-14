@@ -203,12 +203,13 @@ const RawOptionList = React.forwardRef<RefOptionListProps, RawOptionListProps>((
     if (searchValue) {
       return;
     }
+    const items = containerRef.current
+      ? Array.from(containerRef.current.querySelectorAll<HTMLElement>('li[data-path-key]'))
+      : [];
     for (let i = 0; i < activeValueCells.length; i += 1) {
       const cellPath = activeValueCells.slice(0, i + 1);
       const cellKeyPath = toPathKey(cellPath);
-      const ele = containerRef.current?.querySelector<HTMLElement>(
-        `li[data-path-key="${cellKeyPath.replace(/\\{0,2}"/g, '\\"')}"]`, // matches unescaped double quotes
-      );
+      const ele = items.find(item => item.getAttribute('data-path-key') === cellKeyPath);
       if (ele) {
         scrollIntoParentView(ele);
       }

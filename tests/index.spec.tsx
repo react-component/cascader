@@ -1115,6 +1115,32 @@ describe('Cascader.Basic', () => {
       expect(spy).toHaveBeenCalledWith(targetElement);
       spy.mockRestore();
     });
+
+    it('should not crash when scrolling active option with backslash or newline in value', () => {
+      const specialValues = ['C:\\', 'a\\"b', 'line1\nline2'];
+      const { container } = render(
+        <Cascader
+          options={specialValues.map(val => ({
+            value: val,
+            label: val,
+          }))}
+          open
+        />,
+      );
+
+      const input = container.querySelector('input')!;
+      fireEvent.focus(input);
+
+      const spy = jest.spyOn(commonUtil, 'scrollIntoParentView');
+      specialValues.forEach(val => {
+        spy.mockClear();
+        fireEvent.keyDown(input, { key: 'ArrowDown', keyCode: KeyCode.DOWN });
+        const targetElement = container.querySelector('.rc-cascader-menu-item-active')!;
+        expect(targetElement.getAttribute('data-path-key')).toBe(val);
+        expect(spy).toHaveBeenCalledWith(targetElement);
+      });
+      spy.mockRestore();
+    });
   });
 
   it('not crash when value type is not array', () => {
