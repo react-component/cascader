@@ -180,7 +180,7 @@ export default function Column<OptionType extends DefaultOptionType = DefaultOpt
               style={{ ...popupMenuColumnStyle, ...styles?.popup?.listItem }}
               role="menuitemcheckbox"
               title={title}
-              aria-checked={checked}
+              aria-checked={!checked && halfChecked ? 'mixed' : checked}
               data-path-key={fullPathKey}
               onClick={() => {
                 triggerOpenPath();
