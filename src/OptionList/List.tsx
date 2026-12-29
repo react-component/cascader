@@ -123,7 +123,7 @@ const RawOptionList = React.forwardRef<RefOptionListProps, RawOptionListProps>((
   };
 
   const isSelectable = (option: DefaultOptionType) => {
-    if (disabled) {
+    if (disabled || (multiple && option.disableCheckbox)) {
       return false;
     }
 

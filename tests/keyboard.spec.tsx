@@ -360,6 +360,38 @@ describe('Cascader.Keyboard', () => {
     expect(selectedValue).toEqual(['fj', 'fuzhou']);
   });
 
+  it.each([false, true])(
+    'Enter skips a disabled checkbox but still selects its child (checkStrictly=%s)',
+    checkStrictly => {
+      const handleChange = jest.fn();
+      const { container } = render(
+        <Cascader
+          open
+          checkable
+          checkStrictly={checkStrictly}
+          options={[
+            {
+              label: 'Parent',
+              value: 'parent',
+              disableCheckbox: true,
+              children: [{ label: 'Child', value: 'child' }],
+            },
+          ]}
+          onChange={handleChange}
+        />,
+      );
+
+      keyDown(container, KeyCode.DOWN);
+      keyDown(container, KeyCode.ENTER);
+      fireEvent.keyUp(container.querySelector('input')!, { key: 'Enter' });
+      expect(handleChange).not.toHaveBeenCalled();
+
+      keyDown(container, KeyCode.RIGHT);
+      keyDown(container, KeyCode.ENTER);
+      expect(handleChange).toHaveBeenCalledWith([['parent', 'child']], expect.anything());
+    },
+  );
+
   it('all disabled should not crash', () => {
     const { container } = render(
       <Cascader
